@@ -1,16 +1,32 @@
-# React + Vite
+﻿# blog-frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Interface du blog personnel, réalisée avec React et Vite, avec Bootstrap pour le style.
 
-Currently, two official plugins are available:
+Site en ligne : https://momod0u.github.io/blog-frontend/
+API utilisée : https://blog-backend-fnxe.onrender.com
+Dépôt de l'API : https://github.com/Momod0u/blog-backend
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+L'API est hébergée gratuitement et se met en veille quand personne ne la visite. La première action sur le site peut donc prendre environ une minute.
 
-## React Compiler
+## Ce que fait le site
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+On peut créer un compte et se connecter. Le tableau de bord affiche ses propres articles et les articles publics de ses amis. La page Mes articles permet d'en écrire, d'en modifier et d'en supprimer, en les rendant privés ou publics. La page Amis permet de chercher un utilisateur par son nom d'utilisateur et de l'ajouter.
 
-## Expanding the ESLint configuration
+## Lancer le projet chez soi
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Il faut Node.js, et l'API du projet blog-backend doit tourner sur le port 5000.
+
+    npm install
+    npm run dev
+
+Le site s'ouvre sur http://localhost:5173. L'adresse de l'API se règle dans le fichier .env.development, avec la variable VITE_API_URL.
+
+## Mise en ligne
+
+Le site est publié sur GitHub Pages avec la commande :
+
+    npm run deploy
+
+## Organisation
+
+Le dossier src/pages contient les pages. Le dossier src/components contient les éléments réutilisés, comme la barre de navigation. Le dossier src/context contient la connexion de l'utilisateur, partagée entre toutes les pages.
