@@ -17,7 +17,6 @@ function App() {
           <Route path="/connexion" element={<Connexion />} />
           <Route path="/inscription" element={<Inscription />} />
 
-          {/* les routes dans ce bloc passent d'abord par le portillon */}
           <Route element={<RouteProtegee />}>
             <Route path="/" element={<Dashboard />} />
             <Route path="/mes-articles" element={<MesArticles />} />

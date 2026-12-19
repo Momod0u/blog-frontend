@@ -38,7 +38,7 @@ function Inscription() {
   }
 
   return (
-    <form onSubmit={envoyer} className="col-md-5 mx-auto">
+    <form onSubmit={envoyer} className="auth-card col-md-5 mx-auto">
       <h2 className="mb-3">Inscription</h2>
       {erreur && <div className="alert alert-danger">{erreur}</div>}
       <input className="form-control mb-2" placeholder="Nom complet"
@@ -53,4 +53,5 @@ function Inscription() {
 }
 
 export default Inscription
+
 
