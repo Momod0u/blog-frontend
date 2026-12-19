@@ -96,3 +96,18 @@ main form.mb-4 {
   .barre { flex-direction: column; gap: 10px; padding: 12px 16px; }
   .liens { flex-wrap: wrap; justify-content: center; gap: 14px; }
 }
+
+/* --- ajouts : cartes, lecture, commentaires, amis --- */
+.carte-tete { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.75rem; }
+.date { color: #6b7280; font-size: 0.85rem; }
+.extrait { color: #374151; }
+.carte-pied { display: flex; justify-content: space-between; align-items: center; margin-top: 0.75rem; }
+.lien-lire { color: #6d28d9; font-weight: 600; text-decoration: none; }
+.lien-lire:hover { text-decoration: underline; }
+.nb-com { color: #6b7280; font-size: 0.9rem; }
+.contenu-article { white-space: pre-wrap; line-height: 1.7; margin-top: 1rem; }
+.commentaires { margin-top: 2rem; }
+.commentaire { background: #fff; border-radius: 12px; padding: 0.75rem 1rem; margin-bottom: 0.75rem; box-shadow: 0 1px 4px rgba(0,0,0,0.06); }
+.commentaire-tete { display: flex; justify-content: space-between; align-items: baseline; }
+.commentaire p { margin: 0.4rem 0; }
+.ligne-ami { display: flex; justify-content: space-between; align-items: center; }

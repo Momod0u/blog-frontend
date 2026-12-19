@@ -1,89 +1,96 @@
-﻿import { useState, useEffect, useContext } from 'react'
+﻿import { useContext, useEffect, useState } from 'react'
 import { AuthContext } from '../context/AuthContext.jsx'
 
 const API = import.meta.env.VITE_API_URL
 
-function Amis() {
+export default function Amis() {
   const { token } = useContext(AuthContext)
-  const [recherche, setRecherche] = useState('')
-  const [resultat, setResultat] = useState(null)
+  const [username, setUsername] = useState('')
+  const [resultats, setResultats] = useState([])
   const [amis, setAmis] = useState([])
   const [message, setMessage] = useState('')
 
   const entetes = { Authorization: `Bearer ${token}` }
 
-  async function chargerAmis() {
-    const rep = await fetch(`${API}/amis`, { headers: entetes })
-    if (rep.ok) setAmis(await rep.json())
+  function chargerAmis() {
+    fetch(`${API}/amis`, { headers: entetes })
+      .then((r) => r.json())
+      .then((d) => setAmis(Array.isArray(d) ? d : []))
   }
 
-  // la liste se charge à l'ouverture de la page
   useEffect(() => {
     chargerAmis()
   }, [token])
 
-  async function chercher(e) {
+  async function rechercher(nom) {
+    const r = await fetch(`${API}/amis/recherche?username=${encodeURIComponent(nom)}`, {
+      headers: entetes,
+    })
+    const d = await r.json()
+    setResultats(Array.isArray(d) ? d : [])
+    setMessage(Array.isArray(d) && d.length === 0 ? 'Aucun utilisateur trouvé.' : '')
+  }
+
+  function soumettre(e) {
     e.preventDefault()
-    setMessage('')
-    setResultat(null)
-
-    // encodeURIComponent protège les caractères spéciaux dans l'adresse
-    const rep = await fetch(
-      `${API}/amis/recherche?username=${encodeURIComponent(recherche)}`,
-      { headers: entetes }
-    )
-    const data = await rep.json()
-
-    if (rep.ok) setResultat(data)
-    else setMessage(data.message)
+    rechercher(username)
   }
 
   async function ajouter(id) {
-    const rep = await fetch(`${API}/amis/${id}`, { method: 'POST', headers: entetes })
-    const data = await rep.json()
+    await fetch(`${API}/amis/${id}`, { method: 'POST', headers: entetes })
+    await rechercher(username) // le bouton disparaît car deja_ami passe à vrai
+    chargerAmis()
+  }
 
-    setMessage(data.message)
-    if (rep.ok) {
-      setResultat(null)
-      chargerAmis()
-    }
+  async function retirer(id) {
+    await fetch(`${API}/amis/${id}`, { method: 'DELETE', headers: entetes })
+    chargerAmis()
+    if (username.trim()) rechercher(username)
   }
 
   return (
-    <div className="col-md-6 mx-auto">
-      <h2 className="mb-3">Amis</h2>
+    <div className="colonne">
+      <h2>Mes amis</h2>
 
-      <form onSubmit={chercher} className="d-flex gap-2 mb-3">
-        <input className="form-control" placeholder="Nom d'utilisateur"
-          value={recherche} onChange={e => setRecherche(e.target.value)} />
-        <button className="btn btn-dark">Rechercher</button>
+      <form onSubmit={soumettre} className="d-flex gap-2 mb-3">
+        <input
+          className="form-control"
+          placeholder="Chercher par nom d'utilisateur..."
+          value={username}
+          onChange={(e) => setUsername(e.target.value)}
+        />
+        <button className="btn btn-primary" type="submit">Chercher</button>
       </form>
 
-      {message && <div className="alert alert-info">{message}</div>}
+      {message && <p className="text-muted">{message}</p>}
 
-      {resultat && (
-        <div className="card mb-4">
-          <div className="card-body d-flex justify-content-between align-items-center">
-            <span>{resultat.nom_complet} (@{resultat.username})</span>
-            <button className="btn btn-outline-dark btn-sm" onClick={() => ajouter(resultat.id)}>
+      {resultats.map((u) => (
+        <div key={u.id} className="carte ligne-ami">
+          <div>
+            <strong>{u.nom_complet}</strong> <span className="text-muted">@{u.username}</span>
+          </div>
+          {u.deja_ami ? (
+            <span className="etiquette">Déjà ami</span>
+          ) : (
+            <button className="btn btn-sm btn-primary" onClick={() => ajouter(u.id)}>
               Ajouter
             </button>
-          </div>
+          )}
         </div>
-      )}
+      ))}
 
-      <h5>Ma liste d'amis</h5>
-      {amis.length === 0 && <p>Tu n'as pas encore d'ami.</p>}
-      <ul className="list-group">
-        {amis.map(ami => (
-          <li key={ami.id} className="list-group-item">
-            {ami.nom_complet} (@{ami.username})
-          </li>
-        ))}
-      </ul>
+      <h4 className="mt-4">Ma liste ({amis.length})</h4>
+      {amis.length === 0 && <p className="text-muted">Tu n'as pas encore d'amis.</p>}
+      {amis.map((u) => (
+        <div key={u.id} className="carte ligne-ami">
+          <div>
+            <strong>{u.nom_complet}</strong> <span className="text-muted">@{u.username}</span>
+          </div>
+          <button className="btn btn-sm btn-outline-danger" onClick={() => retirer(u.id)}>
+            Retirer
+          </button>
+        </div>
+      ))}
     </div>
   )
 }
-
-export default Amis
-

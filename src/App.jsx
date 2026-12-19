@@ -1,4 +1,5 @@
-﻿import { Routes, Route } from 'react-router-dom'
+﻿import Article from './pages/Article.jsx'
+import { Routes, Route } from 'react-router-dom'
 import Navbar from './components/Navbar.jsx'
 import RouteProtegee from './components/RouteProtegee.jsx'
 import Dashboard from './pages/Dashboard.jsx'
@@ -21,7 +22,8 @@ function App() {
             <Route path="/" element={<Dashboard />} />
             <Route path="/mes-articles" element={<MesArticles />} />
             <Route path="/articles/:id/modifier" element={<EditerArticle />} />
-            <Route path="/amis" element={<Amis />} />
+            <Route path="/articles/:id" element={<Article />} />
+        <Route path="/amis" element={<Amis />} />
           </Route>
         </Routes>
       </main>
