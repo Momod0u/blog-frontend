@@ -1,32 +1,39 @@
-﻿# blog-frontend
+﻿# Blog personnel (frontend)
 
-Interface du blog personnel, réalisée avec React et Vite, avec Bootstrap pour le style.
+Application React pour un blog personnel. On crée un compte, on écrit des articles publics ou privés, on ajoute des amis et on commente leurs articles.
 
 Site en ligne : https://momod0u.github.io/blog-frontend/
-API utilisée : https://blog-backend-fnxe.onrender.com
-Dépôt de l'API : https://github.com/Momod0u/blog-backend
 
-L'API est hébergée gratuitement et se met en veille quand personne ne la visite. La première action sur le site peut donc prendre environ une minute.
+Le backend est dans un autre dépôt : https://github.com/Momod0u/blog-backend
 
-## Ce que fait le site
+## Fonctionnalités
 
-On peut créer un compte et se connecter. Le tableau de bord affiche ses propres articles et les articles publics de ses amis. La page Mes articles permet d'en écrire, d'en modifier et d'en supprimer, en les rendant privés ou publics. La page Amis permet de chercher un utilisateur par son nom d'utilisateur et de l'ajouter.
+- Inscription et connexion.
+- Tableau de bord avec mes articles et les articles publics de mes amis, avec une recherche par titre.
+- Création, modification et suppression de mes articles. Un article privé n'est visible que par son auteur.
+- Page de lecture d'un article.
+- Recherche d'utilisateurs par nom d'utilisateur, ajout et retrait d'amis.
+- Commentaires sur mes articles et sur les articles publics de mes amis. Chacun peut supprimer ses propres commentaires.
 
-## Lancer le projet chez soi
+## Technologies
 
-Il faut Node.js, et l'API du projet blog-backend doit tourner sur le port 5000.
+React avec Vite, React Router (HashRouter pour fonctionner sur GitHub Pages), Bootstrap et un peu de CSS personnalisé. L'état de connexion est géré avec un contexte React et le token est gardé dans le localStorage.
+
+## Lancer le projet en local
+
+Il faut que le backend tourne d'abord. Ensuite :
 
     npm install
     npm run dev
 
-Le site s'ouvre sur http://localhost:5173. L'adresse de l'API se règle dans le fichier .env.development, avec la variable VITE_API_URL.
+Le site est alors sur http://localhost:5173/blog-frontend/
 
-## Mise en ligne
+L'adresse de l'API se règle avec la variable VITE_API_URL, dans le fichier .env.development pour le local et .env.production pour la version en ligne. Elle se termine par /api, par exemple http://localhost:5000/api.
 
-Le site est publié sur GitHub Pages avec la commande :
+## Déploiement
+
+Le site est publié sur GitHub Pages avec :
 
     npm run deploy
 
-## Organisation
-
-Le dossier src/pages contient les pages. Le dossier src/components contient les éléments réutilisés, comme la barre de navigation. Le dossier src/context contient la connexion de l'utilisateur, partagée entre toutes les pages.
+Le backend tourne sur Render, dans sa version gratuite. Après quelques minutes sans visite il s'endort, donc la première requête peut prendre environ une minute.
